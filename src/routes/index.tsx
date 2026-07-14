@@ -335,6 +335,9 @@ function Home() {
                 <option>Restaurant & Hotel Cleaning</option>
                 <option>School & Childcare Cleaning</option>
                 <option>Carpet & Window Cleaning</option>
+                <option>Concrete High-Pressure Cleaning</option>
+                <option>Bathroom Hygiene Services</option>
+                <option>Waste Management</option>
                 <option>Residential / Domestic</option>
                 <option>Other</option>
               </select>
