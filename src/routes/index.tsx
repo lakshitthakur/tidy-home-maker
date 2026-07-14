@@ -18,7 +18,6 @@ import {
   Trash2,
   ShowerHead,
   Clock,
-  Clock,
   Star,
   ArrowRight,
 } from "lucide-react";
@@ -41,6 +40,9 @@ const services = [
   { icon: UtensilsCrossed, title: "Bar & Restaurant Cleaning", desc: "Front and back-of-house cleans that keep your venue guest-ready and compliant with hospitality standards." },
   { icon: GraduationCap, title: "Schools & Childcare Cleaning", desc: "Safe, child-friendly products and thorough disinfection for classrooms, play areas and shared surfaces." },
   { icon: SprayCan, title: "Carpet & Window Cleaning", desc: "Deep carpet extraction and streak-free windows — inside and out — for a genuinely finished result." },
+  { icon: Droplets, title: "Concrete High-Pressure Cleaning", desc: "Restore driveways, car parks, footpaths and warehouse floors — lifting oil, grime and stains with commercial-grade pressure washing." },
+  { icon: ShowerHead, title: "Bathroom Hygiene Services", desc: "Deep sanitisation of washrooms, fixtures and tiles, with restocked consumables and odour control for a truly hygienic space." },
+  { icon: Trash2, title: "Waste Management", desc: "Reliable waste collection, bin sanitation and recycling programs tailored to your site's volume and compliance needs." },
 ];
 
 const industries = [
