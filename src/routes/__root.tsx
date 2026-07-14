@@ -77,14 +77,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "Crystal Facilities Group | Flawless Commercial Cleaning Melbourne" },
+      { name: "description", content: "Crystal Facilities Group delivers flawless commercial, office, medical and residential cleaning across Melbourne. Reliable, thorough, and fully insured." },
+      { name: "author", content: "Crystal Facilities Group" },
+      { property: "og:title", content: "Crystal Facilities Group | Flawless Clean" },
+      { property: "og:description", content: "Professional commercial & residential cleaning services in Melbourne." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
       {
