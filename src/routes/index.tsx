@@ -1,24 +1,437 @@
 import { createFileRoute } from "@tanstack/react-router";
+import {
+  Phone,
+  Mail,
+  Globe,
+  MapPin,
+  CheckCircle2,
+  Building2,
+  Dumbbell,
+  Stethoscope,
+  UtensilsCrossed,
+  GraduationCap,
+  SprayCan,
+  Sparkles,
+  ShieldCheck,
+  Leaf,
+  Clock,
+  Star,
+  ArrowRight,
+} from "lucide-react";
+import logo from "@/assets/cfg-logo.png";
+import hero from "@/assets/hero-cleaning.jpg";
+import team from "@/assets/team-cleaning.jpg";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
-  component: Index,
+  component: Home,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
+const PHONE = "0433 984 088";
+const EMAIL = "info@crystalfacilitiesgroup.com.au";
+const SITE = "www.crystalfacilitiesgroup.com.au";
+
+const services = [
+  { icon: Building2, title: "Commercial & Office Cleaning", desc: "Immaculate offices, warehouses and corporate spaces cleaned to a professional standard, tailored to your schedule." },
+  { icon: Dumbbell, title: "Gym & Yoga Centre Cleaning", desc: "Hygienic, sweat-free studios and gyms with sanitised equipment and fresh change rooms after every service." },
+  { icon: Stethoscope, title: "Medical Centre Cleaning", desc: "Hospital-grade protocols for clinics and medical practices — protecting staff, patients and visitors." },
+  { icon: UtensilsCrossed, title: "Bar & Restaurant Cleaning", desc: "Front and back-of-house cleans that keep your venue guest-ready and compliant with hospitality standards." },
+  { icon: GraduationCap, title: "Schools & Childcare Cleaning", desc: "Safe, child-friendly products and thorough disinfection for classrooms, play areas and shared surfaces." },
+  { icon: SprayCan, title: "Carpet & Window Cleaning", desc: "Deep carpet extraction and streak-free windows — inside and out — for a genuinely finished result." },
+];
+
+const industries = [
+  "Corporate Offices",
+  "Medical Facilities",
+  "Schools & Universities",
+  "Gyms & Fitness Centres",
+  "Retail & Outlets",
+  "Restaurants & Cafés",
+  "Auto Dealerships",
+  "Entertainment Venues",
+];
+
+const testimonials = [
+  { name: "Monique Zhang", text: "Excellent service and efficient staff. The team turned up on time and left our office spotless. Highly recommended." },
+  { name: "PJ Sullivan", text: "Very satisfied with the initial clean. Punctual, professional, meticulous and very thorough — exactly what we needed." },
+  { name: "Jason Touma", text: "A great company to deal with. Professional, friendly and helpful. Special mention to the crew — amazing every time." },
+  { name: "Greg Ecker", text: "Very friendly, very professional and quick to reply. Left the place clean and smelling fresh. Near perfect in every regard." },
+];
+
+function Home() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+    <div className="min-h-screen bg-background text-foreground">
+      {/* Top contact strip */}
+      <div className="bg-secondary text-secondary-foreground text-sm">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-2">
+          <div className="flex flex-wrap items-center gap-4">
+            <a href={`tel:${PHONE.replace(/\s/g, "")}`} className="inline-flex items-center gap-2 hover:text-primary transition-colors">
+              <Phone className="h-3.5 w-3.5" /> {PHONE}
+            </a>
+            <a href={`mailto:${EMAIL}`} className="hidden sm:inline-flex items-center gap-2 hover:text-primary transition-colors">
+              <Mail className="h-3.5 w-3.5" /> {EMAIL}
+            </a>
+          </div>
+          <div className="hidden md:flex items-center gap-2 text-secondary-foreground/70">
+            <MapPin className="h-3.5 w-3.5" /> Serving Melbourne & surrounds
+          </div>
+        </div>
+      </div>
+
+      {/* Nav */}
+      <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3">
+          <a href="#top" className="flex items-center gap-3">
+            <img src={logo} alt="Crystal Facilities Group" className="h-12 w-auto" />
+          </a>
+          <nav className="hidden md:flex items-center gap-8 text-sm font-medium">
+            <a href="#about" className="hover:text-primary transition-colors">About</a>
+            <a href="#services" className="hover:text-primary transition-colors">Services</a>
+            <a href="#industries" className="hover:text-primary transition-colors">Industries</a>
+            <a href="#why" className="hover:text-primary transition-colors">Why Us</a>
+            <a href="#contact" className="hover:text-primary transition-colors">Contact</a>
+          </nav>
+          <a
+            href={`tel:${PHONE.replace(/\s/g, "")}`}
+            className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-glow hover:brightness-95 transition"
+          >
+            <Phone className="h-4 w-4" /> Get a Quote
+          </a>
+        </div>
+      </header>
+
+      {/* Hero */}
+      <section id="top" className="relative overflow-hidden bg-hero text-secondary-foreground">
+        <div className="absolute inset-0 opacity-30">
+          <img src={hero} alt="" className="h-full w-full object-cover" />
+        </div>
+        <div className="absolute inset-0 bg-gradient-to-r from-secondary via-secondary/85 to-secondary/40" />
+        {/* Yellow accent shape echoing the business card */}
+        <div className="pointer-events-none absolute -right-24 top-0 h-40 w-96 rotate-12 bg-primary/90" />
+        <div className="pointer-events-none absolute -left-10 bottom-0 h-24 w-72 -rotate-6 bg-primary/80" />
+
+        <div className="relative mx-auto grid max-w-7xl gap-10 px-4 py-20 md:grid-cols-2 md:py-28">
+          <div>
+            <span className="inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/10 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-primary">
+              <Sparkles className="h-3.5 w-3.5" /> Melbourne's Flawless Clean
+            </span>
+            <h1 className="mt-5 text-4xl font-bold leading-[1.05] md:text-6xl">
+              Professional <span className="text-primary">Cleaning Services</span> Across Melbourne
+            </h1>
+            <p className="mt-6 max-w-xl text-lg text-secondary-foreground/80">
+              Crystal Facilities Group delivers regular, weekly and fortnightly cleaning for offices, medical
+              centres, schools, gyms and homes — done thoroughly, every single time.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a href="#contact" className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 font-semibold text-primary-foreground shadow-glow hover:brightness-95 transition">
+                Book an Appointment <ArrowRight className="h-4 w-4" />
+              </a>
+              <a href="#services" className="inline-flex items-center gap-2 rounded-full border border-secondary-foreground/30 px-6 py-3 font-semibold hover:border-primary hover:text-primary transition">
+                Our Services
+              </a>
+            </div>
+            <div className="mt-10 grid grid-cols-3 gap-6 border-t border-secondary-foreground/15 pt-6 max-w-md">
+              <Stat n="10+" l="Years experience" />
+              <Stat n="500+" l="Happy clients" />
+              <Stat n="24/7" l="Support" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* About */}
+      <section id="about" className="mx-auto max-w-7xl px-4 py-20">
+        <div className="grid gap-12 md:grid-cols-2 md:items-center">
+          <div>
+            <p className="text-sm font-semibold uppercase tracking-widest text-primary">About Us</p>
+            <h2 className="mt-3 text-3xl font-bold md:text-4xl">
+              Improving living and working environments across Melbourne.
+            </h2>
+            <p className="mt-5 text-muted-foreground">
+              Crystal Facilities Group was founded on a simple idea — cleaning done properly. Our seasoned team of
+              professional cleaners take pride in what they do, and it shows in every finished space. From high-rise
+              offices to family homes, we deliver a consistent standard that earns us long-term clients.
+            </p>
+            <p className="mt-4 text-muted-foreground">
+              Whether you need a one-off deep clean or a recurring service, we tailor the scope, schedule and
+              products to suit your site — using eco-friendly solutions wherever possible.
+            </p>
+            <div className="mt-8 flex items-center gap-4 rounded-2xl border border-border bg-card p-5 shadow-card-soft">
+              <div className="h-14 w-14 shrink-0 rounded-full bg-primary/20 grid place-items-center text-primary">
+                <ShieldCheck className="h-7 w-7" />
+              </div>
+              <div>
+                <p className="font-semibold">Sandeep Dadhwal — Owner</p>
+                <p className="text-sm text-muted-foreground">Personally overseeing quality on every account.</p>
+              </div>
+            </div>
+          </div>
+          <div className="relative">
+            <img src={team} alt="Crystal Facilities Group cleaning team" className="rounded-3xl shadow-card-soft" loading="lazy" />
+            <div className="absolute -bottom-6 -left-6 hidden md:flex items-center gap-3 rounded-2xl bg-secondary px-5 py-4 text-secondary-foreground shadow-glow">
+              <Sparkles className="h-6 w-6 text-primary" />
+              <div>
+                <p className="text-lg font-bold leading-tight">Flawless Clean</p>
+                <p className="text-xs text-secondary-foreground/70">Guaranteed on every visit</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Feature strip */}
+        <div className="mt-16 grid gap-6 sm:grid-cols-3">
+          <Feature icon={ShieldCheck} title="Highly-Trained Staff" desc="Vetted, insured and briefed on your site's specific requirements." />
+          <Feature icon={SprayCan} title="Quality Cleaning Tools" desc="Commercial-grade equipment and eco-friendly consumables." />
+          <Feature icon={Clock} title="Fast & Effective Service" desc="Reliable schedules and rapid response for one-off jobs." />
+        </div>
+      </section>
+
+      {/* Services */}
+      <section id="services" className="bg-muted/40 py-20">
+        <div className="mx-auto max-w-7xl px-4">
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="text-sm font-semibold uppercase tracking-widest text-primary">Services We Offer</p>
+            <h2 className="mt-3 text-3xl font-bold md:text-4xl">A cleaning solution for every space</h2>
+            <p className="mt-4 text-muted-foreground">
+              Tailored programs for commercial, industrial and residential clients — priced fairly, delivered
+              thoroughly.
+            </p>
+          </div>
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {services.map((s) => (
+              <article key={s.title} className="group relative overflow-hidden rounded-2xl border border-border bg-card p-7 shadow-card-soft transition hover:-translate-y-1 hover:shadow-glow">
+                <div className="absolute right-0 top-0 h-16 w-16 -translate-y-8 translate-x-8 rotate-12 bg-primary/80 transition group-hover:translate-x-6" />
+                <div className="relative">
+                  <div className="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-secondary text-primary">
+                    <s.icon className="h-6 w-6" />
+                  </div>
+                  <h3 className="text-lg font-semibold">{s.title}</h3>
+                  <p className="mt-2 text-sm text-muted-foreground">{s.desc}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Why Us */}
+      <section id="why" className="relative overflow-hidden bg-secondary py-20 text-secondary-foreground">
+        <div className="pointer-events-none absolute -right-16 top-10 h-40 w-80 rotate-12 bg-primary/90" />
+        <div className="mx-auto grid max-w-7xl gap-12 px-4 md:grid-cols-2 md:items-center">
+          <div>
+            <p className="text-sm font-semibold uppercase tracking-widest text-primary">Why Crystal Facilities Group</p>
+            <h2 className="mt-3 text-3xl font-bold md:text-4xl">Quality cleaning. Fair prices. No shortcuts.</h2>
+            <p className="mt-5 text-secondary-foreground/80">
+              We combine years of experience with advanced equipment and environmentally friendly products, so every
+              space we finish is fresh, hygienic and welcoming.
+            </p>
+            <ul className="mt-8 space-y-3">
+              {[
+                "100% Australian-owned & operated",
+                "Top-quality industrial cleaning equipment",
+                "Eco-friendly cleaning products",
+                "100% satisfaction guaranteed",
+                "Friendly, experienced cleaners",
+              ].map((item) => (
+                <li key={item} className="flex items-center gap-3">
+                  <CheckCircle2 className="h-5 w-5 text-primary" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="grid grid-cols-2 gap-4">
+            <MiniStat icon={Leaf} k="Eco" v="Friendly products" />
+            <MiniStat icon={ShieldCheck} k="Insured" v="Fully covered" />
+            <MiniStat icon={Clock} k="On-Time" v="Every visit" />
+            <MiniStat icon={Star} k="5-Star" v="Google reviews" />
+          </div>
+        </div>
+      </section>
+
+      {/* Industries */}
+      <section id="industries" className="mx-auto max-w-7xl px-4 py-20">
+        <div className="mx-auto max-w-2xl text-center">
+          <p className="text-sm font-semibold uppercase tracking-widest text-primary">Industries We Serve</p>
+          <h2 className="mt-3 text-3xl font-bold md:text-4xl">Trusted across sectors</h2>
+        </div>
+        <div className="mt-12 grid gap-3 sm:grid-cols-2 md:grid-cols-4">
+          {industries.map((i) => (
+            <div key={i} className="rounded-xl border border-border bg-card px-5 py-4 text-sm font-medium shadow-card-soft transition hover:border-primary hover:text-primary">
+              {i}
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Testimonials */}
+      <section className="bg-muted/40 py-20">
+        <div className="mx-auto max-w-7xl px-4">
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="text-sm font-semibold uppercase tracking-widest text-primary">What Our Clients Say</p>
+            <h2 className="mt-3 text-3xl font-bold md:text-4xl">Real feedback from real clients</h2>
+          </div>
+          <div className="mt-12 grid gap-6 md:grid-cols-2">
+            {testimonials.map((t) => (
+              <figure key={t.name} className="rounded-2xl border border-border bg-card p-7 shadow-card-soft">
+                <div className="mb-4 flex gap-1 text-primary">
+                  {Array.from({ length: 5 }).map((_, i) => (
+                    <Star key={i} className="h-4 w-4 fill-current" />
+                  ))}
+                </div>
+                <blockquote className="text-foreground/90">"{t.text}"</blockquote>
+                <figcaption className="mt-5 text-sm font-semibold">{t.name}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Contact */}
+      <section id="contact" className="mx-auto max-w-7xl px-4 py-20">
+        <div className="grid gap-10 rounded-3xl bg-hero p-8 text-secondary-foreground shadow-glow md:grid-cols-2 md:p-12">
+          <div>
+            <p className="text-sm font-semibold uppercase tracking-widest text-primary">Get In Touch</p>
+            <h2 className="mt-3 text-3xl font-bold md:text-4xl">Book an appointment</h2>
+            <p className="mt-4 text-secondary-foreground/80">
+              Tell us about your space and cleaning needs. We'll come back with a tailored quote — usually within
+              the same business day.
+            </p>
+            <div className="mt-8 space-y-4">
+              <ContactRow icon={Phone} label="Call us" value={PHONE} href={`tel:${PHONE.replace(/\s/g, "")}`} />
+              <ContactRow icon={Mail} label="Email" value={EMAIL} href={`mailto:${EMAIL}`} />
+              <ContactRow icon={Globe} label="Website" value={SITE} />
+              <ContactRow icon={MapPin} label="Location" value="Melbourne, Victoria" />
+            </div>
+          </div>
+          <form
+            className="grid gap-4 rounded-2xl bg-background p-6 text-foreground shadow-card-soft"
+            onSubmit={(e) => {
+              e.preventDefault();
+              const f = e.currentTarget as HTMLFormElement;
+              const data = new FormData(f);
+              const subject = encodeURIComponent("Cleaning enquiry via website");
+              const body = encodeURIComponent(
+                `Name: ${data.get("name")}\nPhone: ${data.get("phone")}\nService: ${data.get("service")}\n\n${data.get("message")}`,
+              );
+              window.location.href = `mailto:${EMAIL}?subject=${subject}&body=${body}`;
+            }}
+          >
+            <Field name="name" label="Your Name" placeholder="Jane Smith" />
+            <Field name="email" label="Email" type="email" placeholder="jane@company.com.au" />
+            <Field name="phone" label="Phone" placeholder="04xx xxx xxx" />
+            <label className="grid gap-1.5 text-sm">
+              <span className="font-medium">Service</span>
+              <select name="service" className="rounded-lg border border-border bg-background px-3 py-2.5 outline-none focus:border-primary">
+                <option>Commercial Cleaning</option>
+                <option>Office Cleaning</option>
+                <option>Medical Centre Cleaning</option>
+                <option>Gym & Yoga Cleaning</option>
+                <option>Restaurant & Hotel Cleaning</option>
+                <option>School & Childcare Cleaning</option>
+                <option>Carpet & Window Cleaning</option>
+                <option>Residential / Domestic</option>
+                <option>Other</option>
+              </select>
+            </label>
+            <label className="grid gap-1.5 text-sm">
+              <span className="font-medium">Message</span>
+              <textarea name="message" rows={4} placeholder="Tell us about your site and preferred schedule..." className="rounded-lg border border-border bg-background px-3 py-2.5 outline-none focus:border-primary" />
+            </label>
+            <button type="submit" className="mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 font-semibold text-primary-foreground hover:brightness-95 transition">
+              Send Enquiry <ArrowRight className="h-4 w-4" />
+            </button>
+          </form>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-secondary text-secondary-foreground">
+        <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 md:grid-cols-4">
+          <div className="md:col-span-2">
+            <img src={logo} alt="Crystal Facilities Group" className="h-14 w-auto" />
+            <p className="mt-4 max-w-md text-sm text-secondary-foreground/70">
+              Crystal Facilities Group — a Melbourne cleaning company delivering reliable, high-quality commercial
+              and residential cleaning services.
+            </p>
+          </div>
+          <div>
+            <h4 className="text-sm font-semibold uppercase tracking-widest text-primary">Contact</h4>
+            <ul className="mt-4 space-y-2 text-sm text-secondary-foreground/80">
+              <li>Sandeep Dadhwal — Owner</li>
+              <li><a href={`tel:${PHONE.replace(/\s/g, "")}`} className="hover:text-primary">{PHONE}</a></li>
+              <li><a href={`mailto:${EMAIL}`} className="hover:text-primary break-all">{EMAIL}</a></li>
+              <li>{SITE}</li>
+            </ul>
+          </div>
+          <div>
+            <h4 className="text-sm font-semibold uppercase tracking-widest text-primary">Quick Links</h4>
+            <ul className="mt-4 space-y-2 text-sm text-secondary-foreground/80">
+              <li><a href="#about" className="hover:text-primary">About</a></li>
+              <li><a href="#services" className="hover:text-primary">Services</a></li>
+              <li><a href="#industries" className="hover:text-primary">Industries</a></li>
+              <li><a href="#contact" className="hover:text-primary">Contact</a></li>
+            </ul>
+          </div>
+        </div>
+        <div className="border-t border-secondary-foreground/10 py-5 text-center text-xs text-secondary-foreground/60">
+          © {new Date().getFullYear()} Crystal Facilities Group. All rights reserved.
+        </div>
+      </footer>
     </div>
+  );
+}
+
+function Stat({ n, l }: { n: string; l: string }) {
+  return (
+    <div>
+      <div className="text-2xl font-bold text-primary md:text-3xl">{n}</div>
+      <div className="text-xs uppercase tracking-widest text-secondary-foreground/60">{l}</div>
+    </div>
+  );
+}
+
+function Feature({ icon: Icon, title, desc }: { icon: React.ComponentType<{ className?: string }>; title: string; desc: string }) {
+  return (
+    <div className="rounded-2xl border border-border bg-card p-6 shadow-card-soft">
+      <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-primary/15 text-primary">
+        <Icon className="h-6 w-6" />
+      </div>
+      <h3 className="mt-4 text-lg font-semibold">{title}</h3>
+      <p className="mt-2 text-sm text-muted-foreground">{desc}</p>
+    </div>
+  );
+}
+
+function MiniStat({ icon: Icon, k, v }: { icon: React.ComponentType<{ className?: string }>; k: string; v: string }) {
+  return (
+    <div className="rounded-2xl border border-secondary-foreground/10 bg-secondary-foreground/5 p-5">
+      <Icon className="h-6 w-6 text-primary" />
+      <div className="mt-3 text-xl font-bold">{k}</div>
+      <div className="text-xs text-secondary-foreground/70">{v}</div>
+    </div>
+  );
+}
+
+function ContactRow({ icon: Icon, label, value, href }: { icon: React.ComponentType<{ className?: string }>; label: string; value: string; href?: string }) {
+  const Wrapper: React.ElementType = href ? "a" : "div";
+  return (
+    <Wrapper {...(href ? { href } : {})} className="flex items-center gap-4 rounded-xl border border-secondary-foreground/10 bg-secondary-foreground/5 p-4 transition hover:border-primary">
+      <div className="grid h-10 w-10 place-items-center rounded-full bg-primary text-primary-foreground">
+        <Icon className="h-5 w-5" />
+      </div>
+      <div>
+        <div className="text-xs uppercase tracking-widest text-secondary-foreground/60">{label}</div>
+        <div className="font-medium">{value}</div>
+      </div>
+    </Wrapper>
+  );
+}
+
+function Field({ name, label, type = "text", placeholder }: { name: string; label: string; type?: string; placeholder?: string }) {
+  return (
+    <label className="grid gap-1.5 text-sm">
+      <span className="font-medium">{label}</span>
+      <input name={name} type={type} placeholder={placeholder} required className="rounded-lg border border-border bg-background px-3 py-2.5 outline-none focus:border-primary" />
+    </label>
   );
 }
