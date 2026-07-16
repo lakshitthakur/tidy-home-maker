@@ -370,47 +370,7 @@ function Home() {
               <ContactRow icon={MapPin} label="Location" value="Melbourne, Victoria" />
             </div>
           </div>
-          <form
-            className="grid gap-4 rounded-2xl bg-background p-6 text-foreground shadow-card-soft"
-            onSubmit={(e) => {
-              e.preventDefault();
-              const f = e.currentTarget as HTMLFormElement;
-              const data = new FormData(f);
-              const subject = encodeURIComponent("Cleaning enquiry via website");
-              const body = encodeURIComponent(
-                `Name: ${data.get("name")}\nPhone: ${data.get("phone")}\nService: ${data.get("service")}\n\n${data.get("message")}`,
-              );
-              window.location.href = `mailto:${EMAIL}?subject=${subject}&body=${body}`;
-            }}
-          >
-            <Field name="name" label="Your Name" placeholder="Jane Smith" />
-            <Field name="email" label="Email" type="email" placeholder="jane@company.com.au" />
-            <Field name="phone" label="Phone" placeholder="04xx xxx xxx" />
-            <label className="grid gap-1.5 text-sm">
-              <span className="font-medium">Service</span>
-              <select name="service" className="rounded-lg border border-border bg-background px-3 py-2.5 outline-none focus:border-primary">
-                <option>Commercial Cleaning</option>
-                <option>Office Cleaning</option>
-                <option>Medical Centre Cleaning</option>
-                <option>Gym & Yoga Cleaning</option>
-                <option>Restaurant & Hotel Cleaning</option>
-                <option>School & Childcare Cleaning</option>
-                <option>Carpet & Window Cleaning</option>
-                <option>Concrete High-Pressure Cleaning</option>
-                <option>Bathroom Hygiene Services</option>
-                <option>Waste Management</option>
-                <option>Residential / Domestic</option>
-                <option>Other</option>
-              </select>
-            </label>
-            <label className="grid gap-1.5 text-sm">
-              <span className="font-medium">Message</span>
-              <textarea name="message" rows={4} placeholder="Tell us about your site and preferred schedule..." className="rounded-lg border border-border bg-background px-3 py-2.5 outline-none focus:border-primary" />
-            </label>
-            <button type="submit" className="mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 font-semibold text-primary-foreground hover:brightness-95 transition">
-              Send Enquiry <ArrowRight className="h-4 w-4" />
-            </button>
-          </form>
+          <EnquiryForm />
         </div>
       </section>
 
