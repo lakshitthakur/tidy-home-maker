@@ -49,7 +49,7 @@ const PHONE = "0433 984 088";
 const EMAIL = "info@crystalfacilitiesgroup.com.au";
 const SITE = "www.crystalfacilitiesgroup.com.au";
 
-const services = [
+
 const services: {
   icon: React.ComponentType<{ className?: string }>;
   title: string;
