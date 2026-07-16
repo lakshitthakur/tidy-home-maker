@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ServicePage } from "@/components/ServicePage";
+import { serviceJsonLd } from "@/lib/service-schema";
 import img from "@/assets/team-cleaning.jpg";
 
 export const Route = createFileRoute("/services/gym-yoga-centre-cleaning")({
@@ -13,6 +14,9 @@ export const Route = createFileRoute("/services/gym-yoga-centre-cleaning")({
       { property: "og:url", content: "/services/gym-yoga-centre-cleaning" },
     ],
     links: [{ rel: "canonical", href: "/services/gym-yoga-centre-cleaning" }],
+    scripts: [
+      { type: "application/ld+json", children: JSON.stringify(serviceJsonLd({ name: 'Gym & Yoga Centre Cleaning', description: 'Hygienic, sweat-free cleaning for gyms, studios and yoga centres in Melbourne. Sanitised equipment and fresh change rooms after every service.', path: '/services/gym-yoga-centre-cleaning' })) },
+    ],
   }),
   component: () => <ServicePage content={content} />,
 });

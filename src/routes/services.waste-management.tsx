@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ServicePage } from "@/components/ServicePage";
+import { serviceJsonLd } from "@/lib/service-schema";
 import img from "@/assets/service-waste.jpg";
 
 export const Route = createFileRoute("/services/waste-management")({
@@ -9,6 +10,9 @@ export const Route = createFileRoute("/services/waste-management")({
       { name: "description", content: "Reliable waste collection, bin sanitation and recycling programs for Melbourne businesses. Tailored to your volume and compliance needs." },
       { property: "og:title", content: "Commercial Waste Management Melbourne" },
       { property: "og:description", content: "Reliable waste collection, bin sanitation and recycling programs tailored to your site." },
+    ],
+    scripts: [
+      { type: "application/ld+json", children: JSON.stringify(serviceJsonLd({ name: 'Commercial Waste Management', description: 'Reliable waste collection, bin sanitation and recycling programs for Melbourne businesses. Tailored to your volume and compliance needs.', path: '/services/waste-management' })) },
     ],
   }),
   component: () => <ServicePage content={content} />,

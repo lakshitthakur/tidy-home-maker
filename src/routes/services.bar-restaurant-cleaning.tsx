@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ServicePage } from "@/components/ServicePage";
+import { serviceJsonLd } from "@/lib/service-schema";
 import img from "@/assets/hero-cleaning.jpg";
 
 export const Route = createFileRoute("/services/bar-restaurant-cleaning")({
@@ -13,6 +14,9 @@ export const Route = createFileRoute("/services/bar-restaurant-cleaning")({
       { property: "og:url", content: "/services/bar-restaurant-cleaning" },
     ],
     links: [{ rel: "canonical", href: "/services/bar-restaurant-cleaning" }],
+    scripts: [
+      { type: "application/ld+json", children: JSON.stringify(serviceJsonLd({ name: 'Bar & Restaurant Cleaning', description: 'Front and back-of-house cleaning for Melbourne bars, cafés and restaurants — guest-ready venues and compliant kitchens.', path: '/services/bar-restaurant-cleaning' })) },
+    ],
   }),
   component: () => <ServicePage content={content} />,
 });

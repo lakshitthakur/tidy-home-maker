@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ServicePage } from "@/components/ServicePage";
+import { serviceJsonLd } from "@/lib/service-schema";
 import img from "@/assets/team-cleaning.jpg";
 
 export const Route = createFileRoute("/services/schools-childcare-cleaning")({
@@ -13,6 +14,9 @@ export const Route = createFileRoute("/services/schools-childcare-cleaning")({
       { property: "og:url", content: "/services/schools-childcare-cleaning" },
     ],
     links: [{ rel: "canonical", href: "/services/schools-childcare-cleaning" }],
+    scripts: [
+      { type: "application/ld+json", children: JSON.stringify(serviceJsonLd({ name: 'Schools & Childcare Cleaning', description: 'Safe, child-friendly cleaning for schools, kindergartens and childcare centres across Melbourne. Non-toxic products and thorough disinfection.', path: '/services/schools-childcare-cleaning' })) },
+    ],
   }),
   component: () => <ServicePage content={content} />,
 });

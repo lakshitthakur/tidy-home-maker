@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ServicePage } from "@/components/ServicePage";
+import { serviceJsonLd } from "@/lib/service-schema";
 import img from "@/assets/gallery-carpet.jpg";
 
 export const Route = createFileRoute("/services/carpet-window-cleaning")({
@@ -13,6 +14,9 @@ export const Route = createFileRoute("/services/carpet-window-cleaning")({
       { property: "og:url", content: "/services/carpet-window-cleaning" },
     ],
     links: [{ rel: "canonical", href: "/services/carpet-window-cleaning" }],
+    scripts: [
+      { type: "application/ld+json", children: JSON.stringify(serviceJsonLd({ name: 'Carpet & Window Cleaning', description: 'Deep carpet extraction and streak-free window cleaning across Melbourne — inside and out — for commercial and residential clients.', path: '/services/carpet-window-cleaning' })) },
+    ],
   }),
   component: () => <ServicePage content={content} />,
 });

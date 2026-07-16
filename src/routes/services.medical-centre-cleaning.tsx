@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ServicePage } from "@/components/ServicePage";
+import { serviceJsonLd } from "@/lib/service-schema";
 import img from "@/assets/team-cleaning.jpg";
 
 export const Route = createFileRoute("/services/medical-centre-cleaning")({
@@ -13,6 +14,9 @@ export const Route = createFileRoute("/services/medical-centre-cleaning")({
       { property: "og:url", content: "/services/medical-centre-cleaning" },
     ],
     links: [{ rel: "canonical", href: "/services/medical-centre-cleaning" }],
+    scripts: [
+      { type: "application/ld+json", children: JSON.stringify(serviceJsonLd({ name: 'Medical Centre Cleaning', description: 'Hospital-grade cleaning and infection control for medical centres, GP clinics and dental practices across Melbourne.', path: '/services/medical-centre-cleaning' })) },
+    ],
   }),
   component: () => <ServicePage content={content} />,
 });
