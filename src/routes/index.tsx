@@ -407,7 +407,7 @@ function Home() {
           <div>
             <h4 className="text-sm font-semibold uppercase tracking-widest text-primary">Contact</h4>
             <ul className="mt-4 space-y-2 text-sm text-secondary-foreground/80">
-              <li>Sandeep Dadhwal — Owner</li>
+              
               <li><a href={`tel:${PHONE.replace(/\s/g, "")}`} className="hover:text-primary">{PHONE}</a></li>
               <li><a href={`mailto:${EMAIL}`} className="hover:text-primary break-all">{EMAIL}</a></li>
               <li>{SITE}</li>
