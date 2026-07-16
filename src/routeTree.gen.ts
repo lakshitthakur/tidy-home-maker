@@ -11,8 +11,14 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ServicesWasteManagementRouteImport } from './routes/services.waste-management'
+import { Route as ServicesSchoolsChildcareCleaningRouteImport } from './routes/services.schools-childcare-cleaning'
+import { Route as ServicesMedicalCentreCleaningRouteImport } from './routes/services.medical-centre-cleaning'
+import { Route as ServicesGymYogaCentreCleaningRouteImport } from './routes/services.gym-yoga-centre-cleaning'
 import { Route as ServicesConcreteHighPressureCleaningRouteImport } from './routes/services.concrete-high-pressure-cleaning'
+import { Route as ServicesCommercialOfficeCleaningRouteImport } from './routes/services.commercial-office-cleaning'
+import { Route as ServicesCarpetWindowCleaningRouteImport } from './routes/services.carpet-window-cleaning'
 import { Route as ServicesBathroomHygieneRouteImport } from './routes/services.bathroom-hygiene'
+import { Route as ServicesBarRestaurantCleaningRouteImport } from './routes/services.bar-restaurant-cleaning'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -24,10 +30,40 @@ const ServicesWasteManagementRoute = ServicesWasteManagementRouteImport.update({
   path: '/services/waste-management',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ServicesSchoolsChildcareCleaningRoute =
+  ServicesSchoolsChildcareCleaningRouteImport.update({
+    id: '/services/schools-childcare-cleaning',
+    path: '/services/schools-childcare-cleaning',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ServicesMedicalCentreCleaningRoute =
+  ServicesMedicalCentreCleaningRouteImport.update({
+    id: '/services/medical-centre-cleaning',
+    path: '/services/medical-centre-cleaning',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ServicesGymYogaCentreCleaningRoute =
+  ServicesGymYogaCentreCleaningRouteImport.update({
+    id: '/services/gym-yoga-centre-cleaning',
+    path: '/services/gym-yoga-centre-cleaning',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ServicesConcreteHighPressureCleaningRoute =
   ServicesConcreteHighPressureCleaningRouteImport.update({
     id: '/services/concrete-high-pressure-cleaning',
     path: '/services/concrete-high-pressure-cleaning',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ServicesCommercialOfficeCleaningRoute =
+  ServicesCommercialOfficeCleaningRouteImport.update({
+    id: '/services/commercial-office-cleaning',
+    path: '/services/commercial-office-cleaning',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ServicesCarpetWindowCleaningRoute =
+  ServicesCarpetWindowCleaningRouteImport.update({
+    id: '/services/carpet-window-cleaning',
+    path: '/services/carpet-window-cleaning',
     getParentRoute: () => rootRouteImport,
   } as any)
 const ServicesBathroomHygieneRoute = ServicesBathroomHygieneRouteImport.update({
@@ -35,51 +71,99 @@ const ServicesBathroomHygieneRoute = ServicesBathroomHygieneRouteImport.update({
   path: '/services/bathroom-hygiene',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ServicesBarRestaurantCleaningRoute =
+  ServicesBarRestaurantCleaningRouteImport.update({
+    id: '/services/bar-restaurant-cleaning',
+    path: '/services/bar-restaurant-cleaning',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/services/bar-restaurant-cleaning': typeof ServicesBarRestaurantCleaningRoute
   '/services/bathroom-hygiene': typeof ServicesBathroomHygieneRoute
+  '/services/carpet-window-cleaning': typeof ServicesCarpetWindowCleaningRoute
+  '/services/commercial-office-cleaning': typeof ServicesCommercialOfficeCleaningRoute
   '/services/concrete-high-pressure-cleaning': typeof ServicesConcreteHighPressureCleaningRoute
+  '/services/gym-yoga-centre-cleaning': typeof ServicesGymYogaCentreCleaningRoute
+  '/services/medical-centre-cleaning': typeof ServicesMedicalCentreCleaningRoute
+  '/services/schools-childcare-cleaning': typeof ServicesSchoolsChildcareCleaningRoute
   '/services/waste-management': typeof ServicesWasteManagementRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/services/bar-restaurant-cleaning': typeof ServicesBarRestaurantCleaningRoute
   '/services/bathroom-hygiene': typeof ServicesBathroomHygieneRoute
+  '/services/carpet-window-cleaning': typeof ServicesCarpetWindowCleaningRoute
+  '/services/commercial-office-cleaning': typeof ServicesCommercialOfficeCleaningRoute
   '/services/concrete-high-pressure-cleaning': typeof ServicesConcreteHighPressureCleaningRoute
+  '/services/gym-yoga-centre-cleaning': typeof ServicesGymYogaCentreCleaningRoute
+  '/services/medical-centre-cleaning': typeof ServicesMedicalCentreCleaningRoute
+  '/services/schools-childcare-cleaning': typeof ServicesSchoolsChildcareCleaningRoute
   '/services/waste-management': typeof ServicesWasteManagementRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/services/bar-restaurant-cleaning': typeof ServicesBarRestaurantCleaningRoute
   '/services/bathroom-hygiene': typeof ServicesBathroomHygieneRoute
+  '/services/carpet-window-cleaning': typeof ServicesCarpetWindowCleaningRoute
+  '/services/commercial-office-cleaning': typeof ServicesCommercialOfficeCleaningRoute
   '/services/concrete-high-pressure-cleaning': typeof ServicesConcreteHighPressureCleaningRoute
+  '/services/gym-yoga-centre-cleaning': typeof ServicesGymYogaCentreCleaningRoute
+  '/services/medical-centre-cleaning': typeof ServicesMedicalCentreCleaningRoute
+  '/services/schools-childcare-cleaning': typeof ServicesSchoolsChildcareCleaningRoute
   '/services/waste-management': typeof ServicesWasteManagementRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/services/bar-restaurant-cleaning'
     | '/services/bathroom-hygiene'
+    | '/services/carpet-window-cleaning'
+    | '/services/commercial-office-cleaning'
     | '/services/concrete-high-pressure-cleaning'
+    | '/services/gym-yoga-centre-cleaning'
+    | '/services/medical-centre-cleaning'
+    | '/services/schools-childcare-cleaning'
     | '/services/waste-management'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/services/bar-restaurant-cleaning'
     | '/services/bathroom-hygiene'
+    | '/services/carpet-window-cleaning'
+    | '/services/commercial-office-cleaning'
     | '/services/concrete-high-pressure-cleaning'
+    | '/services/gym-yoga-centre-cleaning'
+    | '/services/medical-centre-cleaning'
+    | '/services/schools-childcare-cleaning'
     | '/services/waste-management'
   id:
     | '__root__'
     | '/'
+    | '/services/bar-restaurant-cleaning'
     | '/services/bathroom-hygiene'
+    | '/services/carpet-window-cleaning'
+    | '/services/commercial-office-cleaning'
     | '/services/concrete-high-pressure-cleaning'
+    | '/services/gym-yoga-centre-cleaning'
+    | '/services/medical-centre-cleaning'
+    | '/services/schools-childcare-cleaning'
     | '/services/waste-management'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ServicesBarRestaurantCleaningRoute: typeof ServicesBarRestaurantCleaningRoute
   ServicesBathroomHygieneRoute: typeof ServicesBathroomHygieneRoute
+  ServicesCarpetWindowCleaningRoute: typeof ServicesCarpetWindowCleaningRoute
+  ServicesCommercialOfficeCleaningRoute: typeof ServicesCommercialOfficeCleaningRoute
   ServicesConcreteHighPressureCleaningRoute: typeof ServicesConcreteHighPressureCleaningRoute
+  ServicesGymYogaCentreCleaningRoute: typeof ServicesGymYogaCentreCleaningRoute
+  ServicesMedicalCentreCleaningRoute: typeof ServicesMedicalCentreCleaningRoute
+  ServicesSchoolsChildcareCleaningRoute: typeof ServicesSchoolsChildcareCleaningRoute
   ServicesWasteManagementRoute: typeof ServicesWasteManagementRoute
 }
 
@@ -99,11 +183,46 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesWasteManagementRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/services/schools-childcare-cleaning': {
+      id: '/services/schools-childcare-cleaning'
+      path: '/services/schools-childcare-cleaning'
+      fullPath: '/services/schools-childcare-cleaning'
+      preLoaderRoute: typeof ServicesSchoolsChildcareCleaningRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/medical-centre-cleaning': {
+      id: '/services/medical-centre-cleaning'
+      path: '/services/medical-centre-cleaning'
+      fullPath: '/services/medical-centre-cleaning'
+      preLoaderRoute: typeof ServicesMedicalCentreCleaningRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/gym-yoga-centre-cleaning': {
+      id: '/services/gym-yoga-centre-cleaning'
+      path: '/services/gym-yoga-centre-cleaning'
+      fullPath: '/services/gym-yoga-centre-cleaning'
+      preLoaderRoute: typeof ServicesGymYogaCentreCleaningRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/services/concrete-high-pressure-cleaning': {
       id: '/services/concrete-high-pressure-cleaning'
       path: '/services/concrete-high-pressure-cleaning'
       fullPath: '/services/concrete-high-pressure-cleaning'
       preLoaderRoute: typeof ServicesConcreteHighPressureCleaningRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/commercial-office-cleaning': {
+      id: '/services/commercial-office-cleaning'
+      path: '/services/commercial-office-cleaning'
+      fullPath: '/services/commercial-office-cleaning'
+      preLoaderRoute: typeof ServicesCommercialOfficeCleaningRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/carpet-window-cleaning': {
+      id: '/services/carpet-window-cleaning'
+      path: '/services/carpet-window-cleaning'
+      fullPath: '/services/carpet-window-cleaning'
+      preLoaderRoute: typeof ServicesCarpetWindowCleaningRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/services/bathroom-hygiene': {
@@ -113,14 +232,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesBathroomHygieneRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/services/bar-restaurant-cleaning': {
+      id: '/services/bar-restaurant-cleaning'
+      path: '/services/bar-restaurant-cleaning'
+      fullPath: '/services/bar-restaurant-cleaning'
+      preLoaderRoute: typeof ServicesBarRestaurantCleaningRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ServicesBarRestaurantCleaningRoute: ServicesBarRestaurantCleaningRoute,
   ServicesBathroomHygieneRoute: ServicesBathroomHygieneRoute,
+  ServicesCarpetWindowCleaningRoute: ServicesCarpetWindowCleaningRoute,
+  ServicesCommercialOfficeCleaningRoute: ServicesCommercialOfficeCleaningRoute,
   ServicesConcreteHighPressureCleaningRoute:
     ServicesConcreteHighPressureCleaningRoute,
+  ServicesGymYogaCentreCleaningRoute: ServicesGymYogaCentreCleaningRoute,
+  ServicesMedicalCentreCleaningRoute: ServicesMedicalCentreCleaningRoute,
+  ServicesSchoolsChildcareCleaningRoute: ServicesSchoolsChildcareCleaningRoute,
   ServicesWasteManagementRoute: ServicesWasteManagementRoute,
 }
 export const routeTree = rootRouteImport
