@@ -50,15 +50,21 @@ const EMAIL = "info@crystalfacilitiesgroup.com.au";
 const SITE = "www.crystalfacilitiesgroup.com.au";
 
 const services = [
+const services: {
+  icon: React.ComponentType<{ className?: string }>;
+  title: string;
+  desc: string;
+  to?: string;
+}[] = [
   { icon: Building2, title: "Commercial & Office Cleaning", desc: "Immaculate offices, warehouses and corporate spaces cleaned to a professional standard, tailored to your schedule." },
   { icon: Dumbbell, title: "Gym & Yoga Centre Cleaning", desc: "Hygienic, sweat-free studios and gyms with sanitised equipment and fresh change rooms after every service." },
   { icon: Stethoscope, title: "Medical Centre Cleaning", desc: "Hospital-grade protocols for clinics and medical practices — protecting staff, patients and visitors." },
   { icon: UtensilsCrossed, title: "Bar & Restaurant Cleaning", desc: "Front and back-of-house cleans that keep your venue guest-ready and compliant with hospitality standards." },
   { icon: GraduationCap, title: "Schools & Childcare Cleaning", desc: "Safe, child-friendly products and thorough disinfection for classrooms, play areas and shared surfaces." },
   { icon: SprayCan, title: "Carpet & Window Cleaning", desc: "Deep carpet extraction and streak-free windows — inside and out — for a genuinely finished result." },
-  { icon: Droplets, title: "Concrete High-Pressure Cleaning", desc: "Restore driveways, car parks, footpaths and warehouse floors — lifting oil, grime and stains with commercial-grade pressure washing." },
-  { icon: ShowerHead, title: "Bathroom Hygiene Services", desc: "Deep sanitisation of washrooms, fixtures and tiles, with restocked consumables and odour control for a truly hygienic space." },
-  { icon: Trash2, title: "Waste Management", desc: "Reliable waste collection, bin sanitation and recycling programs tailored to your site's volume and compliance needs." },
+  { icon: Droplets, title: "Concrete High-Pressure Cleaning", desc: "Restore driveways, car parks, footpaths and warehouse floors — lifting oil, grime and stains with commercial-grade pressure washing.", to: "/services/concrete-high-pressure-cleaning" },
+  { icon: ShowerHead, title: "Bathroom Hygiene Services", desc: "Deep sanitisation of washrooms, fixtures and tiles, with restocked consumables and odour control for a truly hygienic space.", to: "/services/bathroom-hygiene" },
+  { icon: Trash2, title: "Waste Management", desc: "Reliable waste collection, bin sanitation and recycling programs tailored to your site's volume and compliance needs.", to: "/services/waste-management" },
 ];
 
 const industries = [
