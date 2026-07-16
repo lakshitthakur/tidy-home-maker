@@ -1,4 +1,5 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useState, type FormEvent } from "react";
 import {
   Phone,
   Mail,
@@ -24,10 +25,25 @@ import {
 import logo from "@/assets/cfg-logo.png";
 import hero from "@/assets/hero-cleaning.jpg";
 import team from "@/assets/team-cleaning.jpg";
+import galleryOffice from "@/assets/gallery-office.jpg";
+import galleryWindow from "@/assets/gallery-window.jpg";
+import galleryCarpet from "@/assets/gallery-carpet.jpg";
+import serviceConcrete from "@/assets/service-concrete.jpg";
+import serviceBathroom from "@/assets/service-bathroom.jpg";
+import serviceWaste from "@/assets/service-waste.jpg";
 
 export const Route = createFileRoute("/")({
   component: Home,
 });
+
+const gallery = [
+  { src: galleryOffice, label: "Office & Commercial Cleaning" },
+  { src: galleryWindow, label: "Window & Glass Cleaning" },
+  { src: galleryCarpet, label: "Carpet Deep Cleaning" },
+  { src: serviceConcrete, label: "Concrete High-Pressure Cleaning" },
+  { src: serviceBathroom, label: "Bathroom Hygiene" },
+  { src: serviceWaste, label: "Waste Management" },
+];
 
 const PHONE = "0433 984 088";
 const EMAIL = "info@crystalfacilitiesgroup.com.au";
