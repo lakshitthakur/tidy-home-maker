@@ -457,11 +457,153 @@ function ContactRow({ icon: Icon, label, value, href }: { icon: React.ComponentT
   );
 }
 
-function Field({ name, label, type = "text", placeholder }: { name: string; label: string; type?: string; placeholder?: string }) {
+function Field({
+  name,
+  label,
+  type = "text",
+  placeholder,
+  value,
+  onChange,
+  error,
+}: {
+  name: string;
+  label: string;
+  type?: string;
+  placeholder?: string;
+  value: string;
+  onChange: (v: string) => void;
+  error?: string;
+}) {
   return (
     <label className="grid gap-1.5 text-sm">
       <span className="font-medium">{label}</span>
-      <input name={name} type={type} placeholder={placeholder} required className="rounded-lg border border-border bg-background px-3 py-2.5 outline-none focus:border-primary" />
+      <input
+        name={name}
+        type={type}
+        placeholder={placeholder}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        aria-invalid={!!error}
+        className={`rounded-lg border bg-background px-3 py-2.5 outline-none focus:border-primary ${
+          error ? "border-destructive" : "border-border"
+        }`}
+      />
+      {error && <span className="text-xs text-destructive">{error}</span>}
     </label>
   );
 }
+
+const SERVICE_OPTIONS = [
+  "Commercial & Office Cleaning",
+  "Medical Centre Cleaning",
+  "Gym & Yoga Cleaning",
+  "Restaurant & Hotel Cleaning",
+  "School & Childcare Cleaning",
+  "Carpet & Window Cleaning",
+  "Concrete High-Pressure Cleaning",
+  "Bathroom Hygiene Services",
+  "Waste Management",
+  "Residential / Domestic",
+  "Other",
+];
+
+function EnquiryForm() {
+  const [form, setForm] = useState({ name: "", email: "", phone: "", service: "", message: "" });
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [submitted, setSubmitted] = useState(false);
+
+  const set = (k: keyof typeof form) => (v: string) => {
+    setForm((f) => ({ ...f, [k]: v }));
+    setErrors((e) => ({ ...e, [k]: "" }));
+  };
+
+  const validate = () => {
+    const e: Record<string, string> = {};
+    if (form.name.trim().length < 2) e.name = "Please enter your name.";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) e.email = "Please enter a valid email.";
+    if (form.phone.replace(/\D/g, "").length < 8) e.phone = "Please enter a valid phone number.";
+    if (!form.service) e.service = "Please select a service.";
+    if (form.message.trim().length < 10) e.message = "Please add a few details (min 10 characters).";
+    return e;
+  };
+
+  const onSubmit = (ev: FormEvent<HTMLFormElement>) => {
+    ev.preventDefault();
+    const e = validate();
+    setErrors(e);
+    if (Object.keys(e).length) return;
+    const subject = encodeURIComponent(`Cleaning enquiry — ${form.service}`);
+    const body = encodeURIComponent(
+      `Name: ${form.name}\nEmail: ${form.email}\nPhone: ${form.phone}\nService: ${form.service}\n\n${form.message}`,
+    );
+    window.location.href = `mailto:${EMAIL}?subject=${subject}&body=${body}`;
+    setSubmitted(true);
+    setForm({ name: "", email: "", phone: "", service: "", message: "" });
+  };
+
+  if (submitted) {
+    return (
+      <div className="grid place-items-center rounded-2xl bg-background p-8 text-center text-foreground shadow-card-soft">
+        <div className="mb-4 inline-flex h-14 w-14 items-center justify-center rounded-full bg-primary text-primary-foreground">
+          <CheckCircle2 className="h-7 w-7" />
+        </div>
+        <h3 className="text-xl font-bold">Thanks — your enquiry is on its way!</h3>
+        <p className="mt-2 max-w-sm text-sm text-muted-foreground">
+          We've opened your email client with the details. Our team will get back to you with a tailored quote —
+          usually within the same business day.
+        </p>
+        <button
+          onClick={() => setSubmitted(false)}
+          className="mt-6 inline-flex items-center gap-2 rounded-full border border-border px-5 py-2.5 text-sm font-semibold hover:border-primary hover:text-primary transition"
+        >
+          Send another enquiry
+        </button>
+      </div>
+    );
+  }
+
+  return (
+    <form noValidate onSubmit={onSubmit} className="grid gap-4 rounded-2xl bg-background p-6 text-foreground shadow-card-soft">
+      <Field name="name" label="Your Name" placeholder="Jane Smith" value={form.name} onChange={set("name")} error={errors.name} />
+      <Field name="email" label="Email" type="email" placeholder="jane@company.com.au" value={form.email} onChange={set("email")} error={errors.email} />
+      <Field name="phone" label="Phone" placeholder="04xx xxx xxx" value={form.phone} onChange={set("phone")} error={errors.phone} />
+      <label className="grid gap-1.5 text-sm">
+        <span className="font-medium">Service <span className="text-destructive">*</span></span>
+        <select
+          name="service"
+          value={form.service}
+          onChange={(e) => set("service")(e.target.value)}
+          aria-invalid={!!errors.service}
+          className={`rounded-lg border bg-background px-3 py-2.5 outline-none focus:border-primary ${
+            errors.service ? "border-destructive" : "border-border"
+          }`}
+        >
+          <option value="">Select a service…</option>
+          {SERVICE_OPTIONS.map((o) => (
+            <option key={o} value={o}>{o}</option>
+          ))}
+        </select>
+        {errors.service && <span className="text-xs text-destructive">{errors.service}</span>}
+      </label>
+      <label className="grid gap-1.5 text-sm">
+        <span className="font-medium">Message</span>
+        <textarea
+          name="message"
+          rows={4}
+          placeholder="Tell us about your site and preferred schedule..."
+          value={form.message}
+          onChange={(e) => set("message")(e.target.value)}
+          aria-invalid={!!errors.message}
+          className={`rounded-lg border bg-background px-3 py-2.5 outline-none focus:border-primary ${
+            errors.message ? "border-destructive" : "border-border"
+          }`}
+        />
+        {errors.message && <span className="text-xs text-destructive">{errors.message}</span>}
+      </label>
+      <button type="submit" className="mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 font-semibold text-primary-foreground hover:brightness-95 transition">
+        Send Enquiry <ArrowRight className="h-4 w-4" />
+      </button>
+    </form>
+  );
+}
+
