@@ -118,18 +118,19 @@ function Home() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       {/* Top contact strip */}
-      <div className="bg-secondary text-secondary-foreground text-sm">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-2">
-          <div className="flex flex-wrap items-center gap-4">
-            <a href={`tel:${PHONE.replace(/\s/g, "")}`} className="inline-flex items-center gap-2 hover:text-primary transition-colors">
-              <Phone className="h-3.5 w-3.5" /> {PHONE}
+      <div className="bg-secondary text-secondary-foreground text-[11px] sm:text-sm">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-4 gap-y-1.5 px-3 py-2 sm:px-4">
+          <div className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-1">
+            <a href={`tel:${PHONE.replace(/\s/g, "")}`} className="inline-flex items-center gap-1.5 hover:text-primary transition-colors">
+              <Phone className="h-3.5 w-3.5 shrink-0" /> {PHONE}
             </a>
-            <a href={`mailto:${EMAIL}`} className="hidden sm:inline-flex items-center gap-2 hover:text-primary transition-colors">
-              <Mail className="h-3.5 w-3.5" /> {EMAIL}
+            <a href={`mailto:${EMAIL}`} className="inline-flex min-w-0 items-center gap-1.5 hover:text-primary transition-colors">
+              <Mail className="h-3.5 w-3.5 shrink-0" />
+              <span className="truncate">{EMAIL}</span>
             </a>
           </div>
           <div className="hidden md:flex items-center gap-2 text-secondary-foreground/70">
-            <MapPin className="h-3.5 w-3.5" /> Serving Melbourne & surrounds
+            <MapPin className="h-3.5 w-3.5 shrink-0" /> Serving Melbourne & surrounds
           </div>
         </div>
       </div>
