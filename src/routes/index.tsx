@@ -137,9 +137,9 @@ function Home() {
 
       {/* Nav */}
       <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3">
-          <a href="#top" className="flex items-center gap-3">
-            <img src={logo} alt="Crystal Facilities Group" className="h-12 w-auto" />
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-3 py-3 sm:px-4">
+          <a href="#top" className="flex shrink-0 items-center gap-3">
+            <img src={logo} alt="Crystal Facilities Group" className="h-9 w-auto sm:h-12" />
           </a>
           <nav className="hidden md:flex items-center gap-8 text-sm font-medium">
             <a href="#about" className="hover:text-primary transition-colors">About</a>
@@ -150,9 +150,9 @@ function Home() {
           </nav>
           <a
             href={`tel:${PHONE.replace(/\s/g, "")}`}
-            className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-glow hover:brightness-95 transition"
+            className="inline-flex shrink-0 items-center gap-2 rounded-full bg-primary px-3 py-2 text-xs font-semibold text-primary-foreground shadow-glow hover:brightness-95 transition sm:px-5 sm:py-2.5 sm:text-sm"
           >
-            <Phone className="h-4 w-4" /> Get a Quote
+            <Phone className="h-4 w-4" /> <span className="hidden xs:inline sm:inline">Get a Quote</span><span className="xs:hidden sm:hidden">Call</span>
           </a>
         </div>
       </header>
