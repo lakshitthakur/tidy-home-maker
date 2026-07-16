@@ -33,6 +33,35 @@ import serviceBathroom from "@/assets/service-bathroom.jpg";
 import serviceWaste from "@/assets/service-waste.jpg";
 
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "Crystal Facilities Group | Commercial Cleaning Services Melbourne" },
+      { name: "description", content: "Melbourne's flawless clean. Commercial, office, medical, gym, school and hospitality cleaning — reliable programs tailored to your site. Free quotes." },
+      { property: "og:title", content: "Crystal Facilities Group | Flawless Clean Melbourne" },
+      { property: "og:description", content: "Professional commercial and residential cleaning across Melbourne — offices, medical, gyms, schools, hospitality and more." },
+      { property: "og:type", content: "website" },
+      { property: "og:url", content: "/" },
+      { property: "og:image", content: "/og-home.jpg" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "Crystal Facilities Group | Flawless Clean Melbourne" },
+      { name: "twitter:description", content: "Professional cleaning across Melbourne — offices, medical, gyms, schools, hospitality and more." },
+    ],
+    links: [{ rel: "canonical", href: "/" }],
+    scripts: [{
+      type: "application/ld+json",
+      children: JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "LocalBusiness",
+        name: "Crystal Facilities Group",
+        image: "/og-home.jpg",
+        telephone: "0433 984 088",
+        email: "info@crystalfacilitiesgroup.com.au",
+        url: "https://www.crystalfacilitiesgroup.com.au",
+        areaServed: "Melbourne, Australia",
+        description: "Commercial and residential cleaning services across Melbourne.",
+      }),
+    }],
+  }),
   component: Home,
 });
 
@@ -56,12 +85,12 @@ const services: {
   desc: string;
   to?: string;
 }[] = [
-  { icon: Building2, title: "Commercial & Office Cleaning", desc: "Immaculate offices, warehouses and corporate spaces cleaned to a professional standard, tailored to your schedule." },
-  { icon: Dumbbell, title: "Gym & Yoga Centre Cleaning", desc: "Hygienic, sweat-free studios and gyms with sanitised equipment and fresh change rooms after every service." },
-  { icon: Stethoscope, title: "Medical Centre Cleaning", desc: "Hospital-grade protocols for clinics and medical practices — protecting staff, patients and visitors." },
-  { icon: UtensilsCrossed, title: "Bar & Restaurant Cleaning", desc: "Front and back-of-house cleans that keep your venue guest-ready and compliant with hospitality standards." },
-  { icon: GraduationCap, title: "Schools & Childcare Cleaning", desc: "Safe, child-friendly products and thorough disinfection for classrooms, play areas and shared surfaces." },
-  { icon: SprayCan, title: "Carpet & Window Cleaning", desc: "Deep carpet extraction and streak-free windows — inside and out — for a genuinely finished result." },
+  { icon: Building2, title: "Commercial & Office Cleaning", desc: "Immaculate offices, warehouses and corporate spaces cleaned to a professional standard, tailored to your schedule.", to: "/services/commercial-office-cleaning" },
+  { icon: Dumbbell, title: "Gym & Yoga Centre Cleaning", desc: "Hygienic, sweat-free studios and gyms with sanitised equipment and fresh change rooms after every service.", to: "/services/gym-yoga-centre-cleaning" },
+  { icon: Stethoscope, title: "Medical Centre Cleaning", desc: "Hospital-grade protocols for clinics and medical practices — protecting staff, patients and visitors.", to: "/services/medical-centre-cleaning" },
+  { icon: UtensilsCrossed, title: "Bar & Restaurant Cleaning", desc: "Front and back-of-house cleans that keep your venue guest-ready and compliant with hospitality standards.", to: "/services/bar-restaurant-cleaning" },
+  { icon: GraduationCap, title: "Schools & Childcare Cleaning", desc: "Safe, child-friendly products and thorough disinfection for classrooms, play areas and shared surfaces.", to: "/services/schools-childcare-cleaning" },
+  { icon: SprayCan, title: "Carpet & Window Cleaning", desc: "Deep carpet extraction and streak-free windows — inside and out — for a genuinely finished result.", to: "/services/carpet-window-cleaning" },
   { icon: Droplets, title: "Concrete High-Pressure Cleaning", desc: "Restore driveways, car parks, footpaths and warehouse floors — lifting oil, grime and stains with commercial-grade pressure washing.", to: "/services/concrete-high-pressure-cleaning" },
   { icon: ShowerHead, title: "Bathroom Hygiene Services", desc: "Deep sanitisation of washrooms, fixtures and tiles, with restocked consumables and odour control for a truly hygienic space.", to: "/services/bathroom-hygiene" },
   { icon: Trash2, title: "Waste Management", desc: "Reliable waste collection, bin sanitation and recycling programs tailored to your site's volume and compliance needs.", to: "/services/waste-management" },
