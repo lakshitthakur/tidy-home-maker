@@ -225,18 +225,57 @@ function Home() {
             </p>
           </div>
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {services.map((s) => (
-              <article key={s.title} className="group relative overflow-hidden rounded-2xl border border-border bg-card p-7 shadow-card-soft transition hover:-translate-y-1 hover:shadow-glow">
-                <div className="absolute right-0 top-0 h-16 w-16 -translate-y-8 translate-x-8 rotate-12 bg-primary/80 transition group-hover:translate-x-6" />
-                <div className="relative">
-                  <div className="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-secondary text-primary">
-                    <s.icon className="h-6 w-6" />
+            {services.map((s) => {
+              const inner = (
+                <>
+                  <div className="absolute right-0 top-0 h-16 w-16 -translate-y-8 translate-x-8 rotate-12 bg-primary/80 transition group-hover:translate-x-6" />
+                  <div className="relative">
+                    <div className="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-secondary text-primary">
+                      <s.icon className="h-6 w-6" />
+                    </div>
+                    <h3 className="text-lg font-semibold">{s.title}</h3>
+                    <p className="mt-2 text-sm text-muted-foreground">{s.desc}</p>
+                    {s.to && (
+                      <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-primary">
+                        Learn more <ArrowRight className="h-4 w-4" />
+                      </span>
+                    )}
                   </div>
-                  <h3 className="text-lg font-semibold">{s.title}</h3>
-                  <p className="mt-2 text-sm text-muted-foreground">{s.desc}</p>
-                </div>
-              </article>
-            ))}
+                </>
+              );
+              const cls =
+                "group relative block overflow-hidden rounded-2xl border border-border bg-card p-7 shadow-card-soft transition hover:-translate-y-1 hover:shadow-glow";
+              return s.to ? (
+                <Link key={s.title} to={s.to} className={cls}>{inner}</Link>
+              ) : (
+                <article key={s.title} className={cls}>{inner}</article>
+              );
+            })}
+          </div>
+
+          {/* Photo gallery */}
+          <div className="mt-20">
+            <div className="mx-auto max-w-2xl text-center">
+              <p className="text-sm font-semibold uppercase tracking-widest text-primary">Our Work</p>
+              <h3 className="mt-3 text-3xl font-bold md:text-4xl">A closer look at what we deliver</h3>
+            </div>
+            <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {gallery.map((g) => (
+                <figure key={g.label} className="group relative overflow-hidden rounded-2xl shadow-card-soft">
+                  <img
+                    src={g.src}
+                    alt={g.label}
+                    width={1024}
+                    height={1024}
+                    loading="lazy"
+                    className="h-64 w-full object-cover transition duration-500 group-hover:scale-105"
+                  />
+                  <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-secondary/95 via-secondary/60 to-transparent p-4 text-sm font-semibold text-secondary-foreground">
+                    {g.label}
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
           </div>
         </div>
       </section>
