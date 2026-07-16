@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ServicePage } from "@/components/ServicePage";
+import { serviceJsonLd } from "@/lib/service-schema";
 import img from "@/assets/service-concrete.jpg";
 
 export const Route = createFileRoute("/services/concrete-high-pressure-cleaning")({
@@ -9,6 +10,9 @@ export const Route = createFileRoute("/services/concrete-high-pressure-cleaning"
       { name: "description", content: "Commercial-grade high-pressure cleaning for driveways, car parks, footpaths and warehouse floors across Melbourne. Free quotes." },
       { property: "og:title", content: "Concrete High-Pressure Cleaning Melbourne" },
       { property: "og:description", content: "Restore concrete surfaces — lift oil, grime and stains with commercial-grade pressure washing." },
+    ],
+    scripts: [
+      { type: "application/ld+json", children: JSON.stringify(serviceJsonLd({ name: 'Concrete High-Pressure Cleaning', description: 'Commercial-grade high-pressure cleaning for driveways, car parks, footpaths and warehouse floors across Melbourne.', path: '/services/concrete-high-pressure-cleaning' })) },
     ],
   }),
   component: () => <ServicePage content={content} />,

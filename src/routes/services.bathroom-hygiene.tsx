@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ServicePage } from "@/components/ServicePage";
+import { serviceJsonLd } from "@/lib/service-schema";
 import img from "@/assets/service-bathroom.jpg";
 
 export const Route = createFileRoute("/services/bathroom-hygiene")({
@@ -9,6 +10,9 @@ export const Route = createFileRoute("/services/bathroom-hygiene")({
       { name: "description", content: "Deep bathroom & washroom sanitisation, consumable restocking and odour control for offices, gyms and public venues in Melbourne." },
       { property: "og:title", content: "Bathroom Hygiene Services Melbourne" },
       { property: "og:description", content: "Deep sanitisation of washrooms, fixtures and tiles for a truly hygienic space." },
+    ],
+    scripts: [
+      { type: "application/ld+json", children: JSON.stringify(serviceJsonLd({ name: 'Bathroom Hygiene Services', description: 'Deep bathroom & washroom sanitisation, consumable restocking and odour control for offices, gyms and public venues in Melbourne.', path: '/services/bathroom-hygiene' })) },
     ],
   }),
   component: () => <ServicePage content={content} />,

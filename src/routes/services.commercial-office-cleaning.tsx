@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ServicePage } from "@/components/ServicePage";
+import { serviceJsonLd } from "@/lib/service-schema";
 import img from "@/assets/gallery-office.jpg";
 
 export const Route = createFileRoute("/services/commercial-office-cleaning")({
@@ -13,6 +14,9 @@ export const Route = createFileRoute("/services/commercial-office-cleaning")({
       { property: "og:url", content: "/services/commercial-office-cleaning" },
     ],
     links: [{ rel: "canonical", href: "/services/commercial-office-cleaning" }],
+    scripts: [
+      { type: "application/ld+json", children: JSON.stringify(serviceJsonLd({ name: 'Commercial & Office Cleaning', description: 'Professional commercial and office cleaning across Melbourne — daily, weekly or fortnightly programs tailored to your workplace.', path: '/services/commercial-office-cleaning' })) },
+    ],
   }),
   component: () => <ServicePage content={content} />,
 });
