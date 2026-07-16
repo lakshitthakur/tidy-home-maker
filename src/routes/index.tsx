@@ -118,27 +118,28 @@ function Home() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       {/* Top contact strip */}
-      <div className="bg-secondary text-secondary-foreground text-sm">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-2">
-          <div className="flex flex-wrap items-center gap-4">
-            <a href={`tel:${PHONE.replace(/\s/g, "")}`} className="inline-flex items-center gap-2 hover:text-primary transition-colors">
-              <Phone className="h-3.5 w-3.5" /> {PHONE}
+      <div className="bg-secondary text-secondary-foreground text-[11px] sm:text-sm">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-4 gap-y-1.5 px-3 py-2 sm:px-4">
+          <div className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-1">
+            <a href={`tel:${PHONE.replace(/\s/g, "")}`} className="inline-flex items-center gap-1.5 hover:text-primary transition-colors">
+              <Phone className="h-3.5 w-3.5 shrink-0" /> {PHONE}
             </a>
-            <a href={`mailto:${EMAIL}`} className="hidden sm:inline-flex items-center gap-2 hover:text-primary transition-colors">
-              <Mail className="h-3.5 w-3.5" /> {EMAIL}
+            <a href={`mailto:${EMAIL}`} className="inline-flex min-w-0 items-center gap-1.5 hover:text-primary transition-colors">
+              <Mail className="h-3.5 w-3.5 shrink-0" />
+              <span className="truncate">{EMAIL}</span>
             </a>
           </div>
           <div className="hidden md:flex items-center gap-2 text-secondary-foreground/70">
-            <MapPin className="h-3.5 w-3.5" /> Serving Melbourne & surrounds
+            <MapPin className="h-3.5 w-3.5 shrink-0" /> Serving Melbourne & surrounds
           </div>
         </div>
       </div>
 
       {/* Nav */}
       <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3">
-          <a href="#top" className="flex items-center gap-3">
-            <img src={logo} alt="Crystal Facilities Group" className="h-12 w-auto" />
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-3 py-3 sm:px-4">
+          <a href="#top" className="flex shrink-0 items-center gap-3">
+            <img src={logo} alt="Crystal Facilities Group" className="h-9 w-auto sm:h-12" />
           </a>
           <nav className="hidden md:flex items-center gap-8 text-sm font-medium">
             <a href="#about" className="hover:text-primary transition-colors">About</a>
@@ -149,9 +150,9 @@ function Home() {
           </nav>
           <a
             href={`tel:${PHONE.replace(/\s/g, "")}`}
-            className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-glow hover:brightness-95 transition"
+            className="inline-flex shrink-0 items-center gap-2 rounded-full bg-primary px-3 py-2 text-xs font-semibold text-primary-foreground shadow-glow hover:brightness-95 transition sm:px-5 sm:py-2.5 sm:text-sm"
           >
-            <Phone className="h-4 w-4" /> Get a Quote
+            <Phone className="h-4 w-4" /> <span className="hidden sm:inline">Get a Quote</span><span className="sm:hidden">Call</span>
           </a>
         </div>
       </header>
@@ -407,7 +408,7 @@ function Home() {
           <div>
             <h4 className="text-sm font-semibold uppercase tracking-widest text-primary">Contact</h4>
             <ul className="mt-4 space-y-2 text-sm text-secondary-foreground/80">
-              <li>Sandeep Dadhwal — Owner</li>
+              
               <li><a href={`tel:${PHONE.replace(/\s/g, "")}`} className="hover:text-primary">{PHONE}</a></li>
               <li><a href={`mailto:${EMAIL}`} className="hover:text-primary break-all">{EMAIL}</a></li>
               <li>{SITE}</li>
