@@ -10,33 +10,77 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ServicesWasteManagementRouteImport } from './routes/services.waste-management'
+import { Route as ServicesConcreteHighPressureCleaningRouteImport } from './routes/services.concrete-high-pressure-cleaning'
+import { Route as ServicesBathroomHygieneRouteImport } from './routes/services.bathroom-hygiene'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ServicesWasteManagementRoute = ServicesWasteManagementRouteImport.update({
+  id: '/services/waste-management',
+  path: '/services/waste-management',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesConcreteHighPressureCleaningRoute =
+  ServicesConcreteHighPressureCleaningRouteImport.update({
+    id: '/services/concrete-high-pressure-cleaning',
+    path: '/services/concrete-high-pressure-cleaning',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ServicesBathroomHygieneRoute = ServicesBathroomHygieneRouteImport.update({
+  id: '/services/bathroom-hygiene',
+  path: '/services/bathroom-hygiene',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/services/bathroom-hygiene': typeof ServicesBathroomHygieneRoute
+  '/services/concrete-high-pressure-cleaning': typeof ServicesConcreteHighPressureCleaningRoute
+  '/services/waste-management': typeof ServicesWasteManagementRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/services/bathroom-hygiene': typeof ServicesBathroomHygieneRoute
+  '/services/concrete-high-pressure-cleaning': typeof ServicesConcreteHighPressureCleaningRoute
+  '/services/waste-management': typeof ServicesWasteManagementRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/services/bathroom-hygiene': typeof ServicesBathroomHygieneRoute
+  '/services/concrete-high-pressure-cleaning': typeof ServicesConcreteHighPressureCleaningRoute
+  '/services/waste-management': typeof ServicesWasteManagementRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/services/bathroom-hygiene'
+    | '/services/concrete-high-pressure-cleaning'
+    | '/services/waste-management'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/services/bathroom-hygiene'
+    | '/services/concrete-high-pressure-cleaning'
+    | '/services/waste-management'
+  id:
+    | '__root__'
+    | '/'
+    | '/services/bathroom-hygiene'
+    | '/services/concrete-high-pressure-cleaning'
+    | '/services/waste-management'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ServicesBathroomHygieneRoute: typeof ServicesBathroomHygieneRoute
+  ServicesConcreteHighPressureCleaningRoute: typeof ServicesConcreteHighPressureCleaningRoute
+  ServicesWasteManagementRoute: typeof ServicesWasteManagementRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +92,36 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/services/waste-management': {
+      id: '/services/waste-management'
+      path: '/services/waste-management'
+      fullPath: '/services/waste-management'
+      preLoaderRoute: typeof ServicesWasteManagementRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/concrete-high-pressure-cleaning': {
+      id: '/services/concrete-high-pressure-cleaning'
+      path: '/services/concrete-high-pressure-cleaning'
+      fullPath: '/services/concrete-high-pressure-cleaning'
+      preLoaderRoute: typeof ServicesConcreteHighPressureCleaningRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/bathroom-hygiene': {
+      id: '/services/bathroom-hygiene'
+      path: '/services/bathroom-hygiene'
+      fullPath: '/services/bathroom-hygiene'
+      preLoaderRoute: typeof ServicesBathroomHygieneRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ServicesBathroomHygieneRoute: ServicesBathroomHygieneRoute,
+  ServicesConcreteHighPressureCleaningRoute:
+    ServicesConcreteHighPressureCleaningRoute,
+  ServicesWasteManagementRoute: ServicesWasteManagementRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
