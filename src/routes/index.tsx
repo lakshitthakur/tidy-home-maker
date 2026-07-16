@@ -212,15 +212,6 @@ function Home() {
               Whether you need a one-off deep clean or a recurring service, we tailor the scope, schedule and
               products to suit your site — using eco-friendly solutions wherever possible.
             </p>
-            <div className="mt-8 flex items-center gap-4 rounded-2xl border border-border bg-card p-5 shadow-card-soft">
-              <div className="h-14 w-14 shrink-0 rounded-full bg-primary/20 grid place-items-center text-primary">
-                <ShieldCheck className="h-7 w-7" />
-              </div>
-              <div>
-                <p className="font-semibold">Sandeep Dadhwal — Owner</p>
-                <p className="text-sm text-muted-foreground">Personally overseeing quality on every account.</p>
-              </div>
-            </div>
           </div>
           <div className="relative">
             <img src={team} alt="Crystal Facilities Group cleaning team" className="rounded-3xl shadow-card-soft" loading="lazy" />
